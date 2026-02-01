@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Rooms - Grand Python Hotel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #000;
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 0 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #999;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h1 {
+            color: #000;
+            font-size: 48px;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .room-card {
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .room-image {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #ddd;
+        }
+
+        .room-card:nth-child(1) .room-image {
+            background-image: url('https://images.unsplash.com/photo-1605733881487-3ee91dc566c7?w=600&h=400&fit=crop');
+        }
+
+        .room-card:nth-child(2) .room-image {
+            background-image: url('https://images.unsplash.com/photo-1578683519312-94f3cf1f4877?w=600&h=400&fit=crop');
+        }
+
+        .room-card:nth-child(3) .room-image {
+            background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop');
+        }
+
+        .room-header {
+            background: #000;
+            padding: 30px;
+            color: white;
+        }
+
+        .room-type {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .room-price {
+            font-size: 36px;
+            font-weight: 300;
+            color: #fff;
+        }
+
+        .room-body {
+            padding: 30px;
+        }
+
+        .room-description {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .room-details {
+            padding-top: 25px;
+            border-top: 1px solid #ddd;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            color: #555;
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .detail-item:before {
+            content: '▪';
+            color: #000;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 10px;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .back-link a {
+            display: inline-block;
+            padding: 14px 50px;
+            background: #000;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .back-link a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">HOME</a>
+            <a href="/rooms">ROOMS</a>
+            <a href="/book">BOOK</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>OUR ROOMS</h1>
+        
+        <div class="rooms-grid">
+            {% for room in rooms %}
+            <div class="room-card">
+                {# use the luxury suite image for all rooms for consistent branding #}
+                {% set img = 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&h=800&fit=crop' %}
+                <div class="room-image" style="background-image: url('{{ img }}')"></div>
+                <div class="room-header">
+                    <div class="room-type">{{ room.type }}</div>
+                    <div class="room-price">{{ room.price }}</div>
+                </div>
+                <div class="room-body">
+                    <p class="room-description">{{ room.description }}</p>
+                    <div class="room-details">
+                        <div class="detail-item">Free WiFi & Parking</div>
+                        <div class="detail-item">24/7 Room Service</div>
+                        <div class="detail-item">Premium Bedding</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="back-link">
+            <a href="/">BACK TO HOME</a>
+        </div>
+    </div>
+</body>
+</html>

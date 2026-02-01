@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - Grand Python Hotel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1920&h=1080&fit=crop') center/cover fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .confirmation-container {
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 70px 50px;
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 30px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #000;
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        .details-box {
+            background: #f9f9f9;
+            border-left: 3px solid #000;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #666;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .detail-value {
+            color: #000;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .confirmation-number {
+            background: #000;
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .confirmation-number strong {
+            display: block;
+            font-size: 20px;
+            margin-top: 8px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+        }
+
+        .message {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        a {
+            flex: 1;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .btn-home {
+            background: #000;
+            color: white;
+        }
+
+        .btn-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-rooms {
+            background: #f5f5f5;
+            color: #000;
+            border: 1px solid #ddd;
+        }
+
+        .btn-rooms:hover {
+            background: #000;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .confirmation-container {
+                padding: 50px 30px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="success-icon">✓</div>
+        <h1>BOOKING CONFIRMED</h1>
+        <p class="subtitle">Your reservation has been successfully processed</p>
+
+        <div class="confirmation-number">
+            CONFIRMATION NUMBER
+            <strong>#BK-{{ range(10000, 99999) | random }}</strong>
+        </div>
+
+        <div class="details-box">
+            <div class="detail-row">
+                <span class="detail-label">Guest Name</span>
+                <span class="detail-value">{{ name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Room Type</span>
+                <span class="detail-value">{{ room_name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Check-in Date</span>
+                <span class="detail-value">{{ date }}</span>
+            </div>
+        </div>
+
+        <p class="message">
+            A confirmation email has been sent to your registered email address. 
+            Please check in at least 15 minutes before your scheduled time. 
+            Thank you for choosing Grand Python Hotel!
+        </p>
+
+        <div class="button-group">
+            <a href="/" class="btn-home">BACK TO HOME</a>
+            <a href="/rooms" class="btn-rooms">VIEW ROOMS</a>
+        </div>
+    </div>
+</body>
+</html>
